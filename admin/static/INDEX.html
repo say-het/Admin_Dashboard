@@ -1,389 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.13.0/css/all.min.css">
-  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
-    integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
-  <link rel="stylesheet" href="style.css">
-  <title>Himachal Pradesh Bus Tracking System</title>
-  <link rel="icon" href="icon.ico" type="image/x-icon">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102b25">
+  <title>HP Transit | Bus Tracking System</title>
   <style>
-    /* Add your styles here */
-    #password-strength {
-      margin-top: 10px;
-    }
-
-    #strength-bar {
-      width: 100%;
-      height: 5px;
-      background: lightgray;
-      margin-top: 5px;
-      position: relative;
-    }
-
-    #strength-indicator {
-      width: 0%;
-      height: 100%;
-      background: red;
-      transition: width 0.3s ease;
-    }
-
-    #strength-text {
-      font-size: 12px;
-      color: red;
-    }
-
-    /* Notification banner styles */
-    .notification {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      background-color:#1246b6; /* Red background */
-      color: white; /* White text */
-      padding: 15px;
-      z-index: 1000;
-      width: 90%; /* Width of the notification */
-      max-width: 600px; /* Max width */
-      border-radius: 5px; /* Rounded corners */
-      text-align: center; /* Center the text */
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2); /* Shadow effect */
-    }
-
-    .notification.show {
-      display: block;
-    }
-    .modal {
-  display: none; /* Hidden by default */
-  position: fixed; /* Stay in place */
-  z-index: 1000; /* Sit on top */
-  left: 0;
-  top: 0;
-  width: 100%; /* Full width */
-  height: 100%; /* Full height */
-  overflow: auto; /* Enable scroll if needed */
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
-}
-
-.modal-content {
-  background-color: #fefefe;
-  margin: 15% auto; /* 15% from the top and centered */
-  padding: 20px;
-  border: 1px solid #888;
-  width: 300px; /* Could be more or less, depending on screen size */
-}
-
-.close {
-  color: #aaa;
-  float: right;
-  font-size: 28px;
-  font-weight: bold;
-}
-
-.close:hover,
-.close:focus {
-  color: black;
-  text-decoration: none;
-  cursor: pointer;
-}
-
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
+    :root{--forest:#123c32;--forest-2:#1c5747;--mint:#d9eee3;--lime:#c9ed83;--ink:#17231f;--muted:#718078;--line:#e4ebe6;--paper:#f5f8f4;--white:#fff;--danger:#c94d4d;--shadow:0 24px 70px rgba(18,45,35,.13)}
+    *{box-sizing:border-box} body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font-family:"DM Sans",sans-serif;display:grid;place-items:center;padding:28px}
+    button,input{font:inherit} button{cursor:pointer}
+    .shell{width:min(1120px,100%);min-height:690px;background:var(--white);border-radius:28px;overflow:hidden;display:grid;grid-template-columns:1.02fr .98fr;box-shadow:var(--shadow)}
+    .visual{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(145deg,#123c32 0%,#1b5948 58%,#2d7057 100%);padding:42px 48px;color:white;display:flex;flex-direction:column;justify-content:space-between}
+    .visual:before,.visual:after{content:"";position:absolute;z-index:-1;border:1px solid rgba(255,255,255,.12);border-radius:50%}
+    .visual:before{width:520px;height:520px;right:-210px;top:90px}.visual:after{width:390px;height:390px;right:-145px;top:155px}
+    .brand{display:flex;align-items:center;gap:12px;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.02em}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;color:var(--forest)}
+    .brand small{display:block;font:500 10px "DM Sans",sans-serif;letter-spacing:.16em;color:#c5d8ce;margin-top:2px}
+    .visual-copy{max-width:440px;margin:45px 0 20px}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--lime);font-size:11px;font-weight:700;letter-spacing:.17em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:22px;height:1px;background:var(--lime)}
+    h1{font:800 clamp(36px,4.2vw,55px)/1.1 Manrope,sans-serif;letter-spacing:-.045em;margin:20px 0 16px}
+    .visual-copy p{color:#d1e0d8;line-height:1.75;font-size:15px;max-width:370px;margin:0}
+    .route-art{position:relative;height:180px;margin-top:12px}
+    .route-line{position:absolute;left:7%;right:7%;top:75px;height:2px;background:linear-gradient(90deg,transparent,#a8d6b7 12%,#a8d6b7 88%,transparent);transform:rotate(-8deg)}
+    .route-line:after{content:"";position:absolute;inset:-5px 0;background:repeating-linear-gradient(90deg,transparent 0 18px,rgba(255,255,255,.7) 18px 22px);opacity:.8}
+    .pin{position:absolute;width:14px;height:14px;border:3px solid var(--forest);background:var(--lime);border-radius:50%;box-shadow:0 0 0 7px rgba(201,237,131,.14)}
+    .pin.one{left:15%;top:82px}.pin.two{right:18%;top:45px}
+    .bus{position:absolute;left:43%;top:34px;width:75px;height:49px;border-radius:12px;background:#f8fbf7;color:var(--forest);display:grid;place-items:center;box-shadow:0 12px 28px #0b2a2255;transform:rotate(-8deg)}
+    .visual-foot{display:flex;align-items:center;justify-content:space-between;color:#c5d8ce;font-size:12px}
+    .live{display:flex;align-items:center;gap:8px}.live i{width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px #c9ed8325}
+    .content{padding:56px clamp(30px,5vw,68px);display:flex;flex-direction:column;justify-content:center}
+    .mobile-brand{display:none}
+    .form-head{margin-bottom:30px}.form-head .eyebrow{color:var(--forest-2)}.form-head .eyebrow:before{background:var(--forest-2)}
+    h2{font:800 31px/1.2 Manrope,sans-serif;letter-spacing:-.04em;margin:13px 0 8px}
+    .sub{font-size:14px;color:var(--muted);line-height:1.6;margin:0}
+    .switcher{display:flex;padding:5px;background:#f0f4f0;border-radius:12px;margin-bottom:25px;gap:4px}
+    .switcher button{flex:1;border:0;border-radius:9px;padding:11px;color:#718078;background:transparent;font-weight:700;font-size:13px;transition:.2s}
+    .switcher button[aria-selected="true"]{background:white;color:var(--forest);box-shadow:0 2px 8px #17231f0d}
+    .form{display:none}.form.active{display:block;animation:appear .25s ease}
+    @keyframes appear{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+    .field{margin-bottom:17px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 8px;color:#34453d}
+    .input-wrap{position:relative}.input-wrap svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:17px;height:17px;color:#91a198;pointer-events:none}
+    .input-wrap input{width:100%;height:51px;border:1px solid var(--line);border-radius:11px;background:#fbfcfb;padding:0 46px 0 44px;outline:none;color:var(--ink);font-size:14px;transition:.2s}
+    .input-wrap input:focus{border-color:#5b9b7c;box-shadow:0 0 0 4px #5b9b7c18;background:white}
+    .input-wrap input::placeholder{color:#a5b0aa}
+    .reveal{position:absolute;right:13px;top:50%;transform:translateY(-50%);border:0;background:transparent;color:#829188;padding:5px;display:grid;place-items:center}
+    .reveal svg{position:static;transform:none;width:17px;height:17px}
+    .row-between{display:flex;justify-content:space-between;align-items:center;margin:2px 0 22px;font-size:12px}
+    .remember{display:flex;gap:8px;align-items:center;color:#718078}.remember input{accent-color:var(--forest)}
+    a{color:var(--forest-2);font-weight:700;text-decoration:none}a:hover{text-decoration:underline}
+    .primary{width:100%;height:52px;border:0;border-radius:11px;background:var(--forest);color:white;font-weight:700;font-size:14px;box-shadow:0 8px 18px #123c3224;transition:.2s}
+    .primary:hover{background:#1b5747;transform:translateY(-1px);box-shadow:0 12px 22px #123c3230}
+    .primary:focus-visible,.switcher button:focus-visible,.reveal:focus-visible{outline:3px solid #8ab99b;outline-offset:3px}
+    .strength{margin:-5px 0 17px}.strength-track{height:5px;background:#edf1ed;border-radius:10px;overflow:hidden}.strength-fill{height:100%;width:0;background:#d76a5f;border-radius:10px;transition:.25s}.strength-caption{display:flex;justify-content:space-between;font-size:11px;color:#87948c;margin-top:7px}
+    .requirements{font-size:11px;color:#8a968f;line-height:1.6;margin-top:7px}
+    .divider{display:flex;align-items:center;gap:12px;color:#a1aca5;font-size:11px;margin:24px 0 18px}.divider:before,.divider:after{content:"";height:1px;background:var(--line);flex:1}
+    .secure-note{display:flex;align-items:center;justify-content:center;gap:7px;color:#89958e;font-size:11px}.secure-note svg{width:14px;height:14px}
+    .notice{display:none;margin:0 0 17px;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5}.notice.show{display:block}.notice.error{background:#fff0ef;color:#a53d38}.notice.success{background:#edf7ef;color:#286344}
+    .modal-backdrop{display:none;position:fixed;inset:0;background:#102b2580;backdrop-filter:blur(5px);z-index:5;place-items:center;padding:20px}.modal-backdrop.open{display:grid}
+    .modal{width:min(420px,100%);background:white;border-radius:20px;padding:30px;box-shadow:var(--shadow);position:relative}.modal h3{font:800 23px Manrope;margin:0 0 8px}.modal p{font-size:13px;line-height:1.6;color:var(--muted);margin:0 0 22px}.modal-close{position:absolute;right:18px;top:16px;border:0;background:#f2f5f2;border-radius:50%;width:32px;height:32px;font-size:20px;color:#68766e}
+    @media(max-width:800px){body{padding:18px}.shell{grid-template-columns:1fr;max-width:520px;min-height:0}.visual{display:none}.content{padding:38px 30px}.mobile-brand{display:flex;margin-bottom:35px}.form-head{margin-bottom:24px}}
+    @media(max-width:420px){body{padding:0;background:white}.shell{border-radius:0;box-shadow:none}.content{padding:28px 22px}.mobile-brand{margin-bottom:28px}h2{font-size:28px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
   </style>
 </head>
-
 <body>
-  <div class="container">
-    <div class="signin-signup">
-      <form action="dashboard.html" class="sign-in-form" id="login-form">
-        <h2 class="title">Sign in</h2>
-        <div class="input-field">
-          <i class="fas fa-envelope"></i>
-          <input type="email" id="login-email" placeholder="Email" required>
+  <main class="shell">
+    <aside class="visual" aria-label="Himachal Pradesh bus tracking introduction">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M7 7h10M7 11h10M7 18v3m10-3v3M4 14h16"/><circle cx="8" cy="15" r="1"/><circle cx="16" cy="15" r="1"/></svg>
+        </span>
+        <span>HP TRANSIT<small>HIMACHAL PRADESH</small></span>
+      </div>
+      <div>
+        <div class="visual-copy">
+          <span class="eyebrow">Your journey, connected</span>
+          <h1>Every route.<br>One destination.</h1>
+          <p>Welcome to the Himachal Pradesh Bus Tracking System. Sign in to stay connected to your journeys across the hills.</p>
         </div>
-        <div class="input-field">
-          <i class="fas fa-lock"></i>
-          <input type="password" id="login-password" placeholder="Password" required>
-          <i class="far fa-eye" id="toggleLoginPassword" style="margin-left: -30px; cursor: pointer;"></i>
+        <div class="route-art" aria-hidden="true">
+          <div class="route-line"></div><span class="pin one"></span><span class="pin two"></span>
+          <div class="bus"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="16" rx="3"/><path d="M7 7h10M7 11h10M4 15h16M8 19v2m8-2v2"/><circle cx="8" cy="16" r="1"/><circle cx="16" cy="16" r="1"/></svg></div>
         </div>
-        <input type="submit" value="Sign in" class="btn">
-        <p class="forgot-pass"><a href="#" id="forgot-password-link">Forgot Password?</a></p>
-      </form>
+      </div>
+      <div class="visual-foot"><span>Himachal Pradesh Transport Department</span><span class="live"><i></i> Connected journeys</span></div>
+    </aside>
 
-      <form action="" class="sign-up-form" id="signup-form">
-        <h2 class="title">Sign up</h2>
-        <div class="input-field">
-          <i class="fas fa-user"></i>
-          <input type="text" id="full_name" placeholder="Full Name" required>
-        </div>
-        <div class="input-field">
-          <i class="fas fa-envelope"></i>
-          <input type="email" id="email" placeholder="Email" required>
-        </div>
-        <div class="input-field">
-          <i class="fas fa-lock"></i>
-          <input type="password" id="pass" placeholder="Password" required>
-          <i class="far fa-eye" id="togglepass" style="margin-left: -30px; cursor: pointer;"></i>
-        </div>
-        <div id="password-strength">
-          <span id="strength-text"></span>
-          <div id="strength-bar">
-            <div id="strength-indicator"></div>
+    <section class="content">
+      <div class="brand mobile-brand">
+        <span class="brand-mark" aria-hidden="true">HP</span>
+        <span>HP TRANSIT<small>HIMACHAL PRADESH</small></span>
+      </div>
+      <header class="form-head">
+        <span class="eyebrow">Welcome aboard</span>
+        <h2 id="heading">Sign in to your account</h2>
+        <p class="sub" id="subheading">Enter your details below to continue to your dashboard.</p>
+      </header>
+
+      <div class="switcher" role="tablist" aria-label="Account access">
+        <button type="button" role="tab" id="login-tab" aria-selected="true" aria-controls="login-form">Sign in</button>
+        <button type="button" role="tab" id="signup-tab" aria-selected="false" aria-controls="signup-form">Create account</button>
+      </div>
+
+      <div id="notice" class="notice" role="status" aria-live="polite"></div>
+
+      <form id="login-form" class="form active" novalidate>
+        <div class="field">
+          <label for="login-email">Email address</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <input id="login-email" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
         </div>
-        <input type="submit" value="Sign up" class="btn">
+        <div class="field">
+          <label for="login-password">Password</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="login-password" type="password" autocomplete="current-password" placeholder="Enter your password" required>
+            <button class="reveal" type="button" aria-label="Show password" data-toggle="login-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="row-between">
+          <label class="remember"><input type="checkbox" id="remember"> Remember me</label>
+          <a href="#" id="forgot-link">Forgot password?</a>
+        </div>
+        <button class="primary" type="submit">Sign in <span aria-hidden="true">→</span></button>
+      </form>
+
+      <form id="signup-form" class="form" novalidate>
+        <div class="field">
+          <label for="full-name">Full name</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <input id="full-name" type="text" autocomplete="name" placeholder="Your full name" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-email">Email address</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+            <input id="signup-email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="signup-password">Create password</label>
+          <div class="input-wrap">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+            <input id="signup-password" type="password" autocomplete="new-password" placeholder="Create a strong password" required>
+            <button class="reveal" type="button" aria-label="Show password" data-toggle="signup-password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+          </div>
+        </div>
+        <div class="strength" aria-live="polite">
+          <div class="strength-track"><div class="strength-fill" id="strength-fill"></div></div>
+          <div class="strength-caption"><span id="strength-label">Password strength</span><span id="strength-count">0/5</span></div>
+          <div class="requirements">Use 8+ characters with uppercase, lowercase, a number and a special character.</div>
+        </div>
+        <button class="primary" type="submit">Create account <span aria-hidden="true">→</span></button>
+      </form>
+
+      <div class="divider">HP Transit account access</div>
+      <div class="secure-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+        Your journey starts with a secure sign in
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
+    <div class="modal">
+      <button class="modal-close" type="button" id="close-modal" aria-label="Close dialog">×</button>
+      <h3 id="reset-title">Reset your password</h3>
+      <p>Enter the email address associated with your account. If an account exists, your reset instructions can be sent by the account service.</p>
+      <form id="reset-form">
+        <div class="field">
+          <label for="reset-email">Email address</label>
+          <div class="input-wrap"><input id="reset-email" type="email" autocomplete="email" placeholder="you@example.com" required style="padding-left:15px"></div>
+        </div>
+        <button class="primary" type="submit">Continue</button>
       </form>
     </div>
-    <div class="panels-container">
-      <div class="panel left-panel">
-        <div class="content">
-          <img src="hplogo.png" alt="" class="image">
-          <h2>Welcome to Bus Tracking System</h2>
-          <p>Himachal Pradesh Transport Department(HPTD)</p>
-          <button class="btn" id="sign-in-btn">Sign in</button>
-        </div>
-      </div>
-      <div class="panel right-panel">
-        <div class="content">
-          <img src="hplogo.png" alt="" class="image">
-          <h2>Welcome to Bus Tracking System</h2>
-          <p>Himachal Pradesh Transport Department(HPTD)</p>
-          <button class="btn" id="sign-up-btn">Sign up</button>
-        </div>
-      </div>
-    </div>
   </div>
-  <!-- Forgot Password Modal -->
-<div id="forgot-password-modal" class="modal">
-    <div class="modal-content">
-      <span class="close">&times;</span>
-      <h2>Reset Password</h2>
-      <p>Please enter your email address to receive a password reset link.</p>
-      <input type="email" id="forgot-email" placeholder="Email" required>
-      <button id="send-reset-link" class="btn">Send Reset Link</button>
-      <div id="reset-notification" class="notification"></div>
-    </div>
-  </div>
-  
-
-  <!-- Notification banner for error messages -->
-  <div id="notification" class="notification"></div>
 
   <script>
-    const togglePassword = document.querySelector('#togglePassword');
-    const password = document.querySelector('#password');
-    const togglePass = document.querySelector('#togglepass');
-    const pass = document.querySelector('#pass');
+    const $ = (selector) => document.querySelector(selector);
+    const loginTab = $('#login-tab');
+    const signupTab = $('#signup-tab');
+    const loginForm = $('#login-form');
+    const signupForm = $('#signup-form');
+    const notice = $('#notice');
 
-    function togglePasswordVisibility(passwordField, toggleIcon) {
-      toggleIcon.addEventListener('click', function () {
-        const type = passwordField.getAttribute('type') === 'password' ? 'text' : 'password';
-        passwordField.setAttribute('type', type);
-        this.classList.toggle('fa-eye-slash'); // Toggle the eye/eye-slash icon
+    function showNotice(message, type = 'error') {
+      notice.textContent = message;
+      notice.className = `notice show ${type}`;
+    }
+    function clearNotice() {
+      notice.textContent = '';
+      notice.className = 'notice';
+    }
+    function setMode(mode) {
+      const isLogin = mode === 'login';
+      loginTab.setAttribute('aria-selected', String(isLogin));
+      signupTab.setAttribute('aria-selected', String(!isLogin));
+      loginForm.classList.toggle('active', isLogin);
+      signupForm.classList.toggle('active', !isLogin);
+      $('#heading').textContent = isLogin ? 'Sign in to your account' : 'Create your account';
+      $('#subheading').textContent = isLogin
+        ? 'Enter your details below to continue to your dashboard.'
+        : 'Join HP Transit and make every journey easier.';
+      clearNotice();
+      (isLogin ? $('#login-email') : $('#full-name')).focus();
+    }
+    loginTab.addEventListener('click', () => setMode('login'));
+    signupTab.addEventListener('click', () => setMode('signup'));
+
+    document.querySelectorAll('[data-toggle]').forEach(button => {
+      button.addEventListener('click', () => {
+        const field = document.getElementById(button.dataset.toggle);
+        const reveal = field.type === 'password';
+        field.type = reveal ? 'text' : 'password';
+        button.setAttribute('aria-label', reveal ? 'Hide password' : 'Show password');
       });
-    }
-
-    // For Sign-in form
-    const signInPassword = document.querySelector('#login-password');
-    const signInToggle = document.querySelector('#toggleLoginPassword');
-    togglePasswordVisibility(signInPassword, signInToggle);
-
-    // For Sign-up form
-    const signUpPassword = document.querySelector('#pass');
-    const signUpToggle = document.querySelector('#togglepass');
-    togglePasswordVisibility(signUpPassword, signUpToggle);
-
-    // Mock existing emails
-    const existingEmails = ["test@gmail.com", "user@gmail.com", "admin@gmail.com"];
-
-    // Show notification function
-    function showNotification(message) {
-      const notification = document.getElementById('notification');
-      notification.textContent = message;
-      notification.classList.add('show');
-
-      // Automatically hide the notification after 3 seconds
-      setTimeout(() => {
-        notification.classList.remove('show');
-      }, 3000);
-    }
-
-    // Validate sign-up form
-    document.getElementById('signup-form').addEventListener('submit', function (e) {
-      const emailField = document.getElementById('email');
-      const passwordField = document.getElementById('pass');
-
-      // Email validation
-      const emailPattern = /^[a-zA-Z0-9._%+-]{2,}@[gmail]+\.[com]+$/; // Check for __@gmail.com format
-      const isEmailValid = emailPattern.test(emailField.value);
-
-      // Password validation (format requirements)
-      const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/; // At least 8 characters, 1 upper, 1 lower, 1 number, 1 special character
-      const isPasswordValid = passwordPattern.test(passwordField.value);
-
-      // Combined validation for both email and password
-      if (!isEmailValid && !isPasswordValid) {
-        showNotification('Invalid email format and password. Please follow the requirements.'); // Show combined notification
-        e.preventDefault();
-        return;
-      } else if (!isEmailValid) {
-        showNotification('Please enter a valid email address in the format __@gmail.com.'); // Show notification for invalid email
-        e.preventDefault();
-        return;
-      } else if (!isPasswordValid) {
-        showNotification('Password must be at least 8 characters long and contain at least one uppercase letter, one lowercase letter, one number, and one special character.'); // Show notification for password format
-        e.preventDefault();
-        return;
-      }
-
-      // Check if email already exists
-      if (existingEmails.includes(emailField.value)) {
-        showNotification('Email already exists. Please use a different email.'); // Show notification for existing email
-        e.preventDefault();
-        return;
-      }
-
-      // If validation passes, proceed (you can send data to your server here)
-      alert('Sign up successful!'); // For testing
     });
 
-    // Validate sign-in form
-    document.getElementById('login-form').addEventListener('submit', function (e) {
-      const emailField = document.getElementById('login-email');
-      const passwordField = document.getElementById('login-password');
-
-      // Email validation
-      const emailPattern = /^[a-zA-Z0-9._%+-]{2,}@[gmail]+\.[com]+$/; // Check for __@gmail.com format
-      const isEmailValid = emailPattern.test(emailField.value);
-
-      // Password validation (format requirements)
-      const passwordPattern = /^(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[!@#$%^&*])[A-Za-z\d!@#$%^&*]{8,}$/; // At least 8 characters, 1 upper, 1 lower, 1 number, 1 special character
-      const isPasswordValid = passwordPattern.test(passwordField.value);
-
-      // Combined validation for both email and password
-      if (!isEmailValid && !isPasswordValid) {
-        showNotification('Invalid email format and password. Please follow the requirements.'); // Show combined notification
-        e.preventDefault();
-        return;
-      } else if (!isEmailValid) {
-        showNotification('Please enter a valid email address in the format __@gmail.com.'); // Show notification for invalid email
-        e.preventDefault();
-        return;
-      } else if (!isPasswordValid) {
-        showNotification('Password must be at least 8 characters long and contain at least one uppercase letter, lowercase letter, number, and special character.'); // Show notification for password format
-        e.preventDefault();
-        return;
-      }
-
-      // If validation passes, proceed (you can send data to your server here)
-      alert('Sign in successful!'); // For testing
-    });
-
-    // Password strength indicator
-    const passwordInput = document.getElementById('pass');
-    const strengthIndicator = document.getElementById('strength-indicator');
-    const strengthText = document.getElementById('strength-text');
-
-    passwordInput.addEventListener('input', function () {
+    const passwordInput = $('#signup-password');
+    const strengthFill = $('#strength-fill');
+    const strengthLabel = $('#strength-label');
+    const strengthCount = $('#strength-count');
+    passwordInput.addEventListener('input', () => {
       const value = passwordInput.value;
-      let strength = 0;
-
-      if (value.length >= 8) strength++; // Minimum length
-      if (/[A-Z]/.test(value)) strength++; // Uppercase letter
-      if (/[a-z]/.test(value)) strength++; // Lowercase letter
-      if (/[0-9]/.test(value)) strength++; // Number
-      if (/[^A-Za-z0-9]/.test(value)) strength++; // Special character
-
-      switch (strength) {
-        case 0:
-          strengthText.textContent = '';
-          strengthIndicator.style.width = '0%';
-          break;
-        case 1:
-          strengthText.textContent = 'Very Weak';
-          strengthIndicator.style.width = '25%';
-          strengthIndicator.style.background = 'red';
-          break;
-        case 2:
-          strengthText.textContent = 'Weak';
-          strengthIndicator.style.width = '50%';
-          strengthIndicator.style.background = 'orange';
-          break;
-        case 3:
-          strengthText.textContent = 'Strong';
-          strengthIndicator.style.width = '75%';
-          strengthIndicator.style.background = 'yellow';
-          break;
-        case 4:
-          strengthText.textContent = 'Very Strong';
-          strengthIndicator.style.width = '100%';
-          strengthIndicator.style.background = 'green';
-          break;
-      }
+      const checks = [
+        value.length >= 8,
+        /[A-Z]/.test(value),
+        /[a-z]/.test(value),
+        /\d/.test(value),
+        /[^A-Za-z0-9]/.test(value)
+      ];
+      const score = checks.filter(Boolean).length;
+      const labels = ['Password strength', 'Very weak', 'Weak', 'Fair', 'Strong', 'Very strong'];
+      const widths = ['0%', '20%', '40%', '60%', '80%', '100%'];
+      const fills = ['#dfe7e1', '#d76a5f', '#e69b54', '#d6b84e', '#76a978', '#36835d'];
+      strengthLabel.textContent = labels[score];
+      strengthCount.textContent = `${score}/5`;
+      strengthFill.style.width = widths[score];
+      strengthFill.style.background = fills[score];
     });
 
-    // Toggle between sign-in and sign-up forms
-    const signUpBtn = document.getElementById('sign-up-btn');
-    const signInBtn = document.getElementById('sign-in-btn');
-    const container = document.querySelector('.container');
+    const emailIsValid = value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+    const passwordIsValid = value =>
+      value.length >= 8 && /[A-Z]/.test(value) && /[a-z]/.test(value) &&
+      /\d/.test(value) && /[^A-Za-z0-9]/.test(value);
 
-    signUpBtn.addEventListener('click', () => {
-      container.classList.add('sign-up-mode');
+    // Demo-only duplicate list. Replace this and the submit handlers with API calls
+    // to your authentication service before deploying.
+    const demoExistingEmails = ['test@gmail.com', 'user@gmail.com', 'admin@gmail.com'];
+
+    signupForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const name = $('#full-name').value.trim();
+      const email = $('#signup-email').value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (!name) return showNotice('Please enter your full name.');
+      if (!emailIsValid(email)) return showNotice('Please enter a valid email address.');
+      if (!passwordIsValid(password)) return showNotice('Your password must meet all five strength requirements.');
+      if (demoExistingEmails.includes(email)) return showNotice('That email is already registered. Try signing in instead.');
+      showNotice('The form is valid. Connect your registration API to create the account.', 'success');
     });
 
-    signInBtn.addEventListener('click', () => {
-      container.classList.remove('sign-up-mode');
+    loginForm.addEventListener('submit', event => {
+      event.preventDefault();
+      const email = $('#login-email').value.trim();
+      const password = $('#login-password').value;
+      if (!emailIsValid(email)) return showNotice('Please enter a valid email address.');
+      if (!password) return showNotice('Please enter your password.');
+      showNotice('Your details are ready. Connect your authentication API to sign in.', 'success');
     });
-    // Modal functionality for Forgot Password
-const forgotPasswordLink = document.getElementById('forgot-password-link');
-const modal = document.getElementById('forgot-password-modal');
-const closeModal = document.querySelector('.close');
-const sendResetLinkButton = document.getElementById('send-reset-link');
-const resetNotification = document.getElementById('reset-notification');
 
-// Open the modal
-forgotPasswordLink.addEventListener('click', function (e) {
-  e.preventDefault(); // Prevent the default action
-  modal.style.display = 'block'; // Show the modal
-});
-
-// Close the modal
-closeModal.addEventListener('click', function () {
-  modal.style.display = 'none'; // Hide the modal
-});
-
-// Close the modal when clicking outside of it
-window.addEventListener('click', function (event) {
-  if (event.target === modal) {
-    modal.style.display = 'none';
-  }
-});
-
-// Handle the sending of the reset link
-sendResetLinkButton.addEventListener('click', function () {
-  const forgotEmail = document.getElementById('forgot-email');
-
-  if (forgotEmail.value) {
-    // Simulate sending a reset link (here you can add your actual email sending logic)
-    resetNotification.textContent = 'A password reset link has been sent to ' + forgotEmail.value;
-    resetNotification.classList.add('show');
-
-    // Automatically hide the notification after 3 seconds
-    setTimeout(() => {
-      resetNotification.classList.remove('show');
-      modal.style.display = 'none'; // Close modal after sending the link
-    }, 3000);
-  } else {
-    resetNotification.textContent = 'Please enter a valid email address.';
-    resetNotification.classList.add('show');
-  }
-});
-
+    const modal = $('#reset-modal');
+    $('#forgot-link').addEventListener('click', event => {
+      event.preventDefault();
+      modal.classList.add('open');
+      $('#reset-email').value = $('#login-email').value;
+      $('#reset-email').focus();
+    });
+    function closeModal() { modal.classList.remove('open'); }
+    $('#close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', event => { if (event.target === modal) closeModal(); });
+    document.addEventListener('keydown', event => { if (event.key === 'Escape') closeModal(); });
+    $('#reset-form').addEventListener('submit', event => {
+      event.preventDefault();
+      const email = $('#reset-email').value.trim();
+      if (!emailIsValid(email)) return;
+      closeModal();
+      showNotice('Email format looks good. Connect your password-reset service to send instructions.', 'success');
+      setMode('login');
+    });
   </script>
 </body>
-
 </html>
